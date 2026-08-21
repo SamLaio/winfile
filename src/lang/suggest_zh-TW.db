@@ -1,0 +1,90 @@
+
+// Suggestion database info
+// Used to automate the suggestions compiled into winfile
+//
+// Copyright (c) Microsoft Corporation. All rights reserved.
+// Licensed under the MIT License.
+//
+// Usage: Just add a new entry of the format:
+
+// SUGGEST( resource_number, error-code, flags, "your-reason-string" )
+//  resource_number = incremental number for string ID
+//  error-code = error this suggestion corresponds to
+//  "your-reason-string" string displayed for error
+//  flags: SUG_IGN_FORMATMESSAGE = prepend system FormatMessage text
+
+// Ok, so it's not perfect: your resource number can't clash
+// with any others in winfile.h.  Use 1 .. 99 (1101 to 1199)
+// resource # 0 is reserved.
+
+// What it does:
+// For system errors (defined here in winfile land as < DE_BEGIN (bit 29 off)),
+// it puts the "suggestion" below the error text (a blank line is between
+// them.
+//
+// For our errors (>= DE_BEGIN), it places the text below (1 blank line)
+// the previous string.  There is no longer any corresponding text called
+// "IDS_REASONS+DE_MYERROR" or "DE_MYERROR" in the resources.
+// Internal error messages and their reasons must be stored here in
+// the same string.
+
+#ifndef IDS_SUGGESTBEGIN
+#define IDS_SUGGESTBEGIN 1100
+#endif
+
+SUGGEST( 1, DE_SAMEFILE, 0L, \
+ "源和目標相同。" )
+SUGGEST( 2, DE_MANYSRC1DEST, 0L, \
+ "僅選擇一個檔案更名，或使用通配字元（例如 *.TXT）為一組具有類似名稱的檔案更名。" )
+SUGGEST( 3, DE_DIFFDIR, 0L, \
+ "無法重新命名為不同的目錄或磁碟。\n請改用「檔案移動」命令。" )
+SUGGEST( 4, DE_ROOTDIR, 0L, \
+ "無法為根目錄重新命名。" )
+SUGGEST( 5, DE_DESTSUBTREE, 0L, \
+ "目標目錄為源的子目錄。" )
+SUGGEST( 6, DE_WINDOWSFILE, 0L, \
+ "Windows 正在使用檔案。" )
+SUGGEST( 7, DE_MANYDEST, 0L, \
+ "「到」框中僅指定一個檔案或目錄。若要指定一組檔案，請使用通配字元（例如 *.TXT）。" )
+SUGGEST( 8, DE_RENAMREPLACE, 0L, \
+ "已經有使用這個名稱的檔案或目錄存在。在目錄中，檔案和目錄的名稱都必須是唯一的。" )
+
+// This error is returned when selecting a grayed network drive and the rdr is not started
+SUGGEST( 9, ERROR_FILE_NOT_FOUND, 0L, \
+ "請確保是否指定正確的路徑和檔名。" )
+SUGGEST(10, ERROR_PATH_NOT_FOUND, 0L, \
+ "請確保是否指定正確的路徑。" )
+SUGGEST(11, ERROR_NOT_ENOUGH_MEMORY, 0L, \
+ "請結束使用一或數個應用程式，然後再試。或使用控制面板的「系統」選項，增加虛擬記憶體。" )
+// 12
+SUGGEST(13, ERROR_WRITE_PROTECT, 0L, \
+ "取消此磁碟的寫入保護或使用另一磁碟，然後再試一次。" )
+SUGGEST(14, ERROR_NETWORK_ACCESS_DENIED, 0L, \
+ "請確定您擁有正確的網路授權以便執行此項操作。" )
+SUGGEST(15, ERROR_DISK_FULL, 0L, \
+  "請刪除一個或數個檔案以增加磁碟空間，然後再試一次。" )
+SUGGEST(16, ERROR_NO_DATA_DETECTED, SUG_IGN_FORMATMESSAGE, \
+  "在此媒體上未檢測到任何資料。" )
+
+SUGGEST(17, DE_MAKEDIREXISTS, 0L, \
+  "目錄已經存在。" )
+SUGGEST(18, DE_DIREXISTSASFILE, 0L, \
+  "指定的名稱已由另一個檔案所使用。" )
+#ifdef ASSOC
+SUGGEST(19, DE_DELEXTWRONGMODE, 0L, \
+  "只有在檢視一般檔案類型與副檔名時才能刪除。" )
+#endif
+
+// Block out errors that require arguments
+SUGGEST(50, ERROR_WRONG_DISK, SUG_IGN_FORMATMESSAGE, \
+  "磁碟機中的磁片不對。" )
+SUGGEST(51, ERROR_CHILD_NOT_COMPLETE, SUG_IGN_FORMATMESSAGE, \
+  "應用程式無法在 Windows NT 方式下執行。" )
+SUGGEST(52, ERROR_INVALID_ORDINAL, SUG_IGN_FORMATMESSAGE, \
+  "作業系統無法執行此元件。" )
+SUGGEST(53, ERROR_INVALID_EXE_SIGNATURE, SUG_IGN_FORMATMESSAGE, \
+  "此元件無法在 Windows NT 方式下執行。" )
+SUGGEST(54, ERROR_BAD_EXE_FORMAT, SUG_IGN_FORMATMESSAGE, \
+  "此程式並非有效的 Windows NT 應用程式。" )
+SUGGEST(55, ERROR_MR_MID_NOT_FOUND, SUG_IGN_FORMATMESSAGE, \
+  "出錯。沒有任何關於此錯誤的訊息文字。" )

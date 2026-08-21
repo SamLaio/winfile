@@ -1,0 +1,639 @@
+/********************************************************************
+
+   res_zh-TW.rc
+
+   Copyright (c) Microsoft Corporation. All rights reserved.
+   Licensed under the MIT License.
+
+********************************************************************/
+
+LANGUAGE LANG_CHINESE, SUBLANG_CHINESE_TRADITIONAL
+
+FRAMEMENU MENU
+BEGIN
+    POPUP       "檔案(&F)"
+    BEGIN
+    MENUITEM    "開啟(&O)\tEnter",     IDM_OPEN
+    MENUITEM    "編輯\tF12",        IDM_EDIT
+    MENUITEM    "移動(&M)...\tF7",     IDM_MOVE
+    MENUITEM    "複製(&C)...\tF8",     IDM_COPY
+    MENUITEM    "符號連結(&Y)...\tF11",    IDM_SYMLINK
+    MENUITEM    "硬連結(&K)...\tShift+F11",IDM_HARDLINK
+    MENUITEM    "複製到剪貼簿(&B)...\tCtrl+C", IDM_COPYTOCLIPBOARD
+    MENUITEM    "剪下到剪貼簿\tCtrl+X", IDM_CUTTOCLIPBOARD
+    MENUITEM    "貼上(&P)\tCtrl+V",     IDM_PASTE
+    MENUITEM    "刪除(&D)...\tDel",  IDM_DELETE
+    MENUITEM    "重新命名(&N)...",   IDM_RENAME
+    MENUITEM    "屬性(&T)...\tAlt+Enter",IDM_ATTRIBS
+    MENUITEM    SEPARATOR
+    MENUITEM    "壓縮(&S)...",     IDM_COMPRESS
+    MENUITEM    "解壓縮(&U)...",   IDM_UNCOMPRESS
+    MENUITEM    SEPARATOR
+    MENUITEM    "執行(&R)...",          IDM_RUN
+    MENUITEM    "列印(&P)...",        IDM_PRINT
+    MENUITEM    "關聯(&A)...",    IDM_ASSOCIATE
+    MENUITEM    SEPARATOR
+    MENUITEM    "建立目錄(&E)...\tCtrl+Shift+N", IDM_MAKEDIR
+    MENUITEM    "搜尋(&H)...\tCtrl+F",       IDM_SEARCH
+    MENUITEM    "選擇檔案(&F)...", IDM_SELECT
+    POPUP       "開啟 (&.)"
+    BEGIN
+    MENUITEM    "開啟 &Bash...\tCtrl+B", IDM_STARTBASHSHELL
+    MENUITEM    "開啟命令提示符(&C)...\tCtrl+K", IDM_STARTCMDSHELL
+    MENUITEM    "開啟 &PowerShell...\tCtrl+P", IDM_STARTPOWERSHELL
+    MENUITEM    "開啟 &Explorer...\tCtrl+E", IDM_STARTEXPLORER
+    END
+    MENUITEM    "轉到目錄(&G)...\tCtrl+G", IDM_GOTODIR
+    MENUITEM    SEPARATOR
+    MENUITEM    "結束(&X)",            IDM_EXIT
+    END
+    POPUP       "磁碟(&D)"
+    BEGIN
+    MENUITEM    "複製磁碟(&C)...",    IDM_DISKCOPY
+    MENUITEM    "設定磁碟卷標(&L)...",   IDM_LABEL
+    MENUITEM    SEPARATOR
+    MENUITEM    "格式化磁碟(&F)...",  IDM_FORMAT
+    MENUITEM    SEPARATOR
+    MENUITEM    "選擇磁碟機(&S)...", IDM_DRIVESMORE
+    END
+    POPUP       "目錄樹(&T)"
+    BEGIN
+    MENUITEM    "展開一層(&X)\t+", IDM_EXPONE
+    MENUITEM    "展開分支(&B)\t*",    IDM_EXPSUB
+    MENUITEM    "展開全部(&A)\tCtrl+*",  IDM_EXPALL
+    MENUITEM    "摺疊分支(&C)\t-",  IDM_COLLAPSE
+    MENUITEM    SEPARATOR
+    MENUITEM    "標記可展開的分支(&I)",    IDM_ADDPLUSES
+    END
+    POPUP       "檢視(&V)"
+    BEGIN
+    MENUITEM    "目錄樹與目錄(&R)",  IDM_BOTH
+    MENUITEM    "目錄樹(&E)",           IDM_TREEONLY
+    MENUITEM    "目錄(&O)",      IDM_DIRONLY
+    MENUITEM    SEPARATOR
+    MENUITEM    "拆分(&L)",               IDM_SPLIT
+    MENUITEM    SEPARATOR
+    MENUITEM    "名稱(&N)",                IDM_VNAME
+    MENUITEM    "檔案的全部詳細資訊(&A)",    IDM_VDETAILS,   CHECKED
+    MENUITEM    "部分詳細資訊(&P)...",  IDM_VOTHER
+    MENUITEM    SEPARATOR
+    MENUITEM    "按名稱排序(&S)",   IDM_BYNAME
+    MENUITEM    "按類型排序(&B)",   IDM_BYTYPE
+    MENUITEM    "按大小排序(&Z)",   IDM_BYSIZE
+    MENUITEM    "按日期排序(&D)",   IDM_BYDATE
+    MENUITEM    "按先前日期排序(&F)",   IDM_BYFDATE
+    MENUITEM    SEPARATOR
+    MENUITEM    "按檔案類型(&T)...",     IDM_VINCLUDE
+    END
+    POPUP       "選項(&O)"
+    BEGIN
+    MENUITEM    "確認(&C)...",     IDM_CONFIRM
+    MENUITEM    "字型(&F)...",             IDM_FONT
+    MENUITEM    "自定義工具欄(&B)...", IDM_TOOLBARCUST
+    MENUITEM    "偏好設定(&P)...", IDM_PREF
+    MENUITEM    SEPARATOR
+    MENUITEM    "工具欄(&T)",                 IDM_TOOLBAR
+    MENUITEM    "磁碟機欄(&D)",                IDM_DRIVEBAR
+    MENUITEM    "狀態列(&S)",              IDM_STATUSBAR
+    MENUITEM    SEPARATOR
+    MENUITEM    "自動縮成圖示(&M)",     IDM_MINONRUN
+    MENUITEM    "在啟動時建立“轉到目錄“索引(&G)", IDM_INDEXONLAUNCH
+    MENUITEM    "結束時儲存設定值(&E)",   IDM_SAVESETTINGS
+    MENUITEM    SEPARATOR
+    MENUITEM    "立即儲存設定(&N)",       IDM_SAVENOW
+    END
+    POPUP       "安全(&S)"
+    BEGIN
+    MENUITEM    "許可權(&P)...",  IDM_PERMISSIONS
+    MENUITEM    "稽核(&A)...",     IDM_AUDITING
+    MENUITEM    "所有者(&O)...",        IDM_OWNER
+    END
+    POPUP       "視窗(&W)"
+    BEGIN
+    MENUITEM    "新建視窗(&N)\tCtrl+Shift Enter",          IDM_NEWWINDOW
+    MENUITEM    "層疊(&C)\tShift+F5",   IDM_CASCADE
+    MENUITEM    "水平平鋪(&H)",   IDM_TILEHORIZONTALLY
+    MENUITEM    "垂直平鋪(&T)\tShift+F4",      IDM_TILE
+    MENUITEM    "排列圖示(&A)",       IDM_ARRANGE
+    MENUITEM    "重新整理(&R)\tF5",         IDM_REFRESH
+    END
+    POPUP       "幫助(&H)"
+    BEGIN
+    MENUITEM    "目錄(&C)",                IDM_HELPINDEX
+    MENUITEM    "查詢幫助主題(&S)...",   IDM_HELPKEYS
+    MENUITEM    "幫助使用方法(&H)",         IDM_HELPHELP
+    MENUITEM    SEPARATOR
+    MENUITEM    "關於檔案管理器(&A)...",   IDM_ABOUT
+    END
+
+END
+
+CTXMENU MENU
+BEGIN
+    POPUP "Dummy Popup"
+    BEGIN
+    MENUITEM    "新建視窗(&N)\tCtrl+Shift Enter",     IDM_NEWWINDOW
+    MENUITEM    "開啟(&O)\tEnter",     IDM_OPEN
+    MENUITEM    "編輯\tF12",        IDM_EDIT
+    MENUITEM    "移動(&M)...\tF7",     IDM_MOVE
+    MENUITEM    "複製(&C)...\tF8",     IDM_COPY
+    MENUITEM    "符號連結(&Y)...\tF11",    IDM_SYMLINK
+    MENUITEM    "硬連結(&K)...\tShift+F11",IDM_HARDLINK
+    MENUITEM    "複製到剪貼簿(&B)\tCtrl+C", IDM_COPYTOCLIPBOARD
+    MENUITEM    "剪下到剪貼簿\tCtrl+X", IDM_CUTTOCLIPBOARD
+    MENUITEM    "貼上(&P)\tCtrl+V", IDM_PASTE
+    MENUITEM    "刪除(&D)...\tDel",  IDM_DELETE
+    MENUITEM    "重新命名(&N)...\tF2",   IDM_RENAME
+    MENUITEM    "屬性(&T)...\tAlt+Enter",IDM_ATTRIBS
+    MENUITEM    "執行(&R)...",          IDM_RUN
+    MENUITEM    "開啟 Bash...", IDM_STARTBASHSHELL
+    MENUITEM    "開啟命令提示符(&L)...", IDM_STARTCMDSHELL
+    MENUITEM    "開啟 PowerShell(&W)...", IDM_STARTPOWERSHELL
+    MENUITEM    "開啟 Explorer(&X)...", IDM_STARTEXPLORER
+    MENUITEM    "轉到目錄(&G)...", IDM_GOTODIR
+    END
+END
+
+
+#define SUGGEST(id,err,flags,str) id+IDS_SUGGESTBEGIN str
+/*              0....5....1....56...2....5....3.2..5....4....5....5....6....5....7....5....8....5....9....5....0....5....1....5....2....5..8 */
+STRINGTABLE
+BEGIN
+//    IDS_ENDSESSION          "Exit Windows"                  /* 32 */
+//    IDS_ENDSESSIONMSG       "This will end your Windows session."                                                                                      /* 128 */
+
+    IDS_COPYDISK            "複製磁碟"                     /* 32 */
+    IDS_INSERTDEST          "插入目標盤。"                                                                                                 /* 128 */
+    IDS_INSERTSRC           "插入源磁碟。"                                                                                                      /* 128 */
+    IDS_INSERTSRCDEST       "插入源磁碟及目標盤。"                                                                                     /* 128 */
+    IDS_FORMATTINGDEST      "格式化目標磁片"                                                                                             /* 128 */
+
+    IDS_COPYDISKERR         "複製磁碟錯誤"               /* 32 */
+    IDS_COPYDISKERRMSG      "不能複製磁碟。"                                                                                                     /* 128 */
+    IDS_COPYSRCDESTINCOMPAT "源磁片與目標磁片不相容。"                                                                          /* 128 */
+
+    IDS_PERCENTCOMP         "完成了%d%%"                /* 32 */
+    IDS_CREATEROOT          "正在建立根目錄..."       /* 32 */
+    IDS_COPYSYSFILES        "正在複製系統檔案..."          /* 32 */
+    IDS_FORMATERR           "格式化磁碟錯誤"             /* 32 */
+    IDS_FORMATQUICKFAILURE  "檔案管理器不能進行快速格式化。\n\n執行正常格式化？"
+//    IDS_FORMATERRMSG        "Cannot format disk."                                                                                                      /* 128 */
+//    IDS_FORMATCURERR      "You cannot format the current drive."                                                                                     /* 128 */
+    IDS_FORMATCOMPLETE      "格式化完成"               /* 32 */
+    IDS_FORMATANOTHER       "全部磁碟空間 %ld 位元組\n磁碟上還有%ld 位元組可用\n\n您想格式化另一個磁碟嗎？"                           /* 128 */
+
+//    IDS_SYSDISK             "Make System Disk"
+//    IDS_SYSDISKRUSURE       "Are you sure you want to copy system files onto the disk in drive %c?"
+//    IDS_SYSDISKERR          "System Disk Error"
+//    IDS_SYSDISKNOFILES      "The MS-DOS startup drive does not contain system files or is not available."
+//    IDS_SYSDISKSAMEDRIVE    "Cannot copy system files to the MS-DOS startup drive."
+//    IDS_SYSDISKADDERR       "Cannot add system files to this disk.\n\nMake sure a formatted disk is present in the drive and that the drive door is closed."
+
+    IDS_NETERR              "網路錯誤"                 /* 32 */
+    IDS_NETDISCONWINERR     "磁碟機包含 Windows 系統檔案，不能被斷開。"                                                 /* 128 */
+    IDS_NETDISCONOPEN       "檔案管理器無法切斷網路磁碟機的連線。\n\n在此磁碟機上開啟了數個檔案。"
+
+    IDS_ATTRIBERR           "檔案管理器無法更改屬性。"
+    IDS_MAKEDIRERR          "檔案管理器無法建立目錄。"
+
+    IDS_LABELDISKERR        "檔案管理器無法為磁片命名。\n\n請確認磁片未作寫入保護、並非網路磁碟機，而且輸入正確的名稱。\n名稱不可包含下列字元: \n[空格] * ? / \\ | . , ; : + = [ ] ( ) & ^ < > "" "
+
+    IDS_SEARCHNOMATCHES     "未找到匹配的檔案。"
+    IDS_SEARCHREFRESH       "這個磁碟機的內容已有變化。您想更新“搜尋結果“視窗嗎？"
+    IDS_LABELACCESSDENIED   "您必須以管理員身份登入此工作站，以便在硬碟上執行此項操作。"
+
+    IDS_DRIVETEMP           "磁碟機 %c:%c"
+
+    IDS_EXECERRTITLE,       "不能執行程式"
+    IDS_PRINTERRTITLE,      "不能列印檔案"
+
+    IDS_UNKNOWNMSG,         "意外錯誤: %d。"
+    IDS_NOMEMORYMSG,        "沒有足夠的記憶體可啟動指定的應用程式。\n\n請結束使用一或數個應用程式，然後再試。"                   /* 128 */
+    IDS_FILENOTFOUNDMSG,    "檔案管理器無法找到檔案（或其元件）。\n\n請確定路徑和檔名都是正確的，且所有必要的程式庫都是可用的。"
+    IDS_BADPATHMSG,         "指定的路徑無效。"                                                                                           /* 128 */
+//    IDS_MANYOPENFILESMSG,   "Too many files are currently in use.\n\nQuit one or more applications or increase the value of the FILES command in CONFIG.SYS, and then try again."                                    /* 128 */
+    IDS_NOASSOCMSG,         "沒有應用程式與此檔案關聯。\n\n請從“檔案“選單中選擇“關聯“以建立關聯。"       /* 128 */
+    IDS_ASSOCINCOMPLETE,    "檔案管理器無法開啟或列印檔案。\n\n請啟動用以建立此檔案的應用程式，並開啟或列印該檔案。"
+//    IDS_MULTIPLEDSMSG,      "Cannot start more than one copy of the specified program."                                                                /* 128 */
+//    IDS_OS2APPMSG           "The specified application is not a Windows or MS-DOS program."                                                            /* 128 */
+//    IDS_NEWWINDOWSMSG       "This application requires a newer version of Microsoft Windows."                                                          /* 128 */
+//    IDS_PMODEONLYMSG        "This application requires Windows."                                                             /* 128 */
+    IDS_DDEFAIL             "在將命令傳送到應用程式時發生錯誤。"                                                                /* 128 */
+//    IDS_COMPRESSEDEXE       "This program or one of its components is compressed.\n\nUse the MS-DOS expand utility to copy the file from the setup disks."
+    IDS_INVALIDDLL          "執行該應用程式所需的程式庫檔案之一損壞。請重新安裝該應用程式。"
+    IDS_SHAREERROR          "此檔案正被其它應用程式使用。"
+
+    IDS_CREATELONGDIR       "檔案管理器無法存取在“%s“目錄中所建立的檔案。\n\n是否繼續？"
+    IDS_CREATELONGDIRTITLE  "建立目錄"
+
+    IDS_MOUSECONFIRM,       "確認滑鼠操作"       /* 32 */
+    IDS_COPYMOUSECONFIRM,   "確定把所選檔案或目錄複製到 %s ？"
+    IDS_MOVEMOUSECONFIRM,   "確定把所選檔案或目錄移動到 %s ？"
+    IDS_LINKMOUSECONFIRM,   "確定把所選檔案或目錄連結到 %s？"
+    IDS_EXECMOUSECONFIRM,   "確定要使用 %s 開啟 %s ？"                                                          /* 128 */
+
+    IDS_WINFILE,            "檔案管理器"                  /* 32 */
+    IDS_TREETITLE,          "目錄樹"                /* 32 */
+    IDS_SEARCHTITLE,        "搜尋結果:"              /* 32 */
+
+    IDS_READING             "正在讀取目錄，請稍候..."
+    IDS_TOOMANYTITLE,       "檔案過多"                /* 32 */
+    IDS_OOMTITLE,           "檔案管理器 - 記憶體用盡"  /* 32 */
+    IDS_OOMREADINGDIRMSG,   "無法讀取整個目錄。僅顯示部分列表。"                                              /* 128 */
+
+//    IDS_PRINTFNF            "The file to be printed cannot be found. Make sure the correct path and filename are specified."                                                                                  /* 128 */
+    IDS_PRINTMEMORY         "沒有足夠的記憶體空間可供列印。\n\n請結束一些應用程式，然後重試。"                                             /* 128 */
+    IDS_PRINTDISK           "沒有足夠的磁碟空間可供列印。\n\n請刪除一些檔案以釋放磁碟空間，然後重試。"                        /* 128 */
+    IDS_PRINTERROR          "列印時出現錯誤。\n\n請確認選擇了正確的印表機，並檢查印表機配置是否正確。"             /* 128 */
+    IDS_PRINTONLYONE        "檔案管理器不能同時列印多份檔案。\n\n只選擇一份檔案，然後重試。"                                               /* 128 */
+
+    IDS_CURDIRIS,           "當前目錄: %s"                                                                                                    /* 128 */
+    IDS_CURDIRSARE,         "Other: "
+    IDS_COPY,               "複製"                          /* 32 */
+    IDS_RENAME,             "重新命名"                        /* 32 */
+    IDS_FORMAT,             "格式化磁碟"                   /* 32 */
+    IDS_FORMATSELDISK,      "選擇要格式化的磁碟。"
+    IDS_SYMLINK,            "符號連結"                       /* 32 */
+    IDS_HARDLINK,           "硬連結"                      /* 32 */
+
+    IDS_KK_COPYFROMSTR,     "從(&F):"
+    IDS_KK_COPYTOSTR,       "複製到(&T):"
+    IDS_KK_RENAMEFROMSTR,   "原名(&F):"
+    IDS_KK_RENAMETOSTR,     "重新命名為(&T):"
+    IDS_KK_HARDLINKFROMSTR, "從(&F):"
+    IDS_KK_HARDLINKTOSTR,   "硬連結到(&T):"
+    IDS_KK_SYMLINKFROMSTR,  "從(&F):"
+    IDS_KK_SYMLINKTOSTR,    "符號連結到(&T):"
+
+    IDS_CREATINGMSG,        "建立:"                     /* 32 */
+    IDS_REMOVINGDIRMSG,     "正在刪除:"                     /* 32 */
+    IDS_REMOVINGMSG,        "正在刪除..."                   /* 32 */
+    IDS_COPYINGMSG,         "正在複製:"                      /* 32 */
+    IDS_OPENINGMSG,         "正在開啟..."                    /* 32 */
+    IDS_CLOSINGMSG,         "正在關閉..."                    /* 32 */
+    IDS_RENAMINGMSG,        "正在重新命名..."                   /* 32 */
+    IDS_MOVINGMSG,          "正在移動..."                     /* 32 */
+    IDS_DELETINGMSG,        "正在刪除..."                   /* 32 */
+    IDS_PRINTINGMSG,        "正在列印: %s"                  /* 32 */
+
+//    IDS_NOSUCHDRIVE,        "Drive %c does not exist."                                                                                            /* 128 */
+    IDS_DRIVENOTREADY,      "請將磁碟插入磁碟機 %c:"
+    IDS_UNFORMATTED,        "磁碟機 %c 中的磁碟未被格式化。\n\n想現在格式化嗎？"
+
+    IDS_STATUSMSG,          "共 %d 個檔案 (%s)"             /* 128 */
+    IDS_STATUSMSG2,         "選擇了 %d 個檔案 (%s)"          /* 128 */
+    IDS_DRIVEFREE,          "%c: %s 可用空間，%s 全部空間"            /* 128 */
+    IDS_TREEABORT,          "目錄樹未完整顯示"     /* 128 */
+    IDS_DIRSREAD,           "目錄讀取: %d"                   /* 32 */
+    IDS_SEARCHMSG,          "找到 %d 個檔案"
+    IDS_BYTES,              "%ld 位元組"
+    IDS_SBYTES,             "%s 位元組"
+
+    IDS_SELECTEDFILES,      "所選檔案"            /* 32 */
+
+    /* These strings are used for generating error messages
+     * from the Copy, Move, and Delete code. */
+
+    IDS_COPYERROR + FUNC_COPY   "複製檔案出錯"
+    IDS_COPYERROR + FUNC_MOVE   "移動檔案出錯"
+    IDS_COPYERROR + FUNC_DELETE "刪除檔案出錯"
+    IDS_COPYERROR + FUNC_RENAME "重新命名檔案出錯"
+    IDS_COPYERROR + FUNC_SETDRIVE "選擇磁碟機出錯"
+    IDS_COPYERROR + FUNC_EXPAND   "讀取目錄出錯"
+    IDS_COPYERROR + FUNC_LABEL    "設定磁碟卷標出錯"
+    IDS_COPYERROR + FUNC_LINK        "在建立符號連線時出現錯誤"
+    IDS_COPYERROR + FUNC_HARD        "在建立硬連線時出現錯誤"
+    IDS_COPYERROR + FUNC_JUNC        "在建立目錄聯結時出現錯誤"
+
+    /* The first %s is replaced by a file name. The second %s is replaced
+     * by one of the "reasons" below. */
+
+    IDS_VERBS + FUNC_COPY       "檔案管理器無法複製 %s: %s"
+    IDS_VERBS + FUNC_MOVE       "檔案管理器無法移動 %s: %s"
+    IDS_VERBS + FUNC_DELETE     "檔案管理器無法刪除 %s: %s"
+    IDS_VERBS + FUNC_RENAME     "檔案管理器無法重新命名 %s: %s"
+    IDS_VERBS + FUNC_LINK       "檔案管理器無法建立符號連結 %s: %s"
+    IDS_VERBS + FUNC_HARD       "檔案管理器無法建立硬連結 %s: %s"
+    IDS_VERBS + FUNC_JUNC       "檔案管理器無法建立目錄聯結 %s: %s"
+    IDS_ACTIONS + 1             "檔案管理器無法建立目錄 %s: %s"
+    IDS_ACTIONS + 2             "檔案管理器無法刪除目錄 %s: %s"
+    IDS_REPLACING               "檔案管理器無法建立或替換 %s: %s"
+    // IDS_CREATING             "File Manager cannot create %s: %s"
+
+// include reason strings
+
+#include "suggest_zh-TW.db"
+
+    IDS_DESTFULL                "目標磁片已滿。請插入另一磁片以繼續。"
+    IDS_WRITEPROTECTFILE        "這是一個系統、隱藏或只讀檔案。"
+
+    IDS_COPYINGTITLE            "正在複製..."
+
+    IDS_QUICKFORMATTINGTITLE    "快速格式化..."
+
+    IDS_BUSYFORMATQUITVERIFY    "檔案管理器正在格式化磁片。結束檔案管理器將會中斷該操作。"
+    IDS_BUSYCOPYQUITVERIFY      "檔案管理器正在複製磁片。結束檔案管理器將會中斷該操作。"
+    IDS_PERCENTCOMPLETE         "完成百分比"
+
+    IDS_12MB                    "1%s2 MB"
+    IDS_360KB                   "360K"
+    IDS_144MB                   "1%s44 MB"
+    IDS_720KB                   "720K"
+    IDS_288MB                   "2%s88 MB"
+    IDS_2080MB                  "20%s8 MB"
+
+#if defined(JAPAN) && defined(i386)
+/* ADD KBNES. NEC MEDIATYPE START */
+JAPANBEGIN
+    IDS_125MB                   "1%s25 MB"
+    IDS_256KB                   "256K"
+    IDS_128MB                   "128 MB"
+JAPANEND
+/* ADD KBNES. NEC MEDIATYPE END */
+
+//
+// FMR jul.21.1994 JY
+// We added 640KB/1.23MB media types.
+//
+JAPANBEGIN
+    IDS_640KB                   "640K"
+    IDS_123MB                   "1%s23 MB"
+JAPANEND
+#endif
+
+    IDS_DEVICECAP               "磁碟機容量"
+    IDS_QSUPMEDIA               "檔案管理器無法取得磁片資訊。\n\n請確定磁片位於磁碟機中。"
+    IDS_REMOVEMED               "未知的磁碟類型"
+
+    IDS_CANTFORMATTITLE         "未知的磁碟類型"
+    IDS_CANTFORMAT              "檔案管理器無法格式化磁碟機 %s 中的磁碟類型。請使用磁碟管理器來格式化這個磁碟。"
+
+    IDS_FFERR_INCFS             "不相容的檔案系統。"
+    IDS_FFERR_ACCESSDENIED      "禁止存取。"
+    IDS_FFERR_DISKWP            "磁碟寫入保護。"
+    IDS_FFERR_CANTLOCK          "檔案管理器無法鎖定磁碟。"
+    IDS_FFERR_CANTQUICKF        "檔案管理器無法快速格式化磁片。\n\n請確定磁片的密度是正確的。"
+    IDS_FFERR_SRCIOERR          "源磁片上的 IO 錯誤。"
+    IDS_FFERR_DSTIOERR          "目標磁片上的 IO 錯誤。"
+    IDS_FFERR_SRCDSTIOERR       "源磁片和目標磁片上的 IO 錯誤。"
+    IDS_FFERR_GENIOERR          "發生 IO 錯誤。"
+//    IDS_FFERR_MEDIASENSE      "This disk is capable of being formatted at a capacity of %s. Continue formatting at this capacity?"
+    IDS_FFERR                   "檔案管理器無法格式化磁片。\n\n請確定磁片位於磁碟機內，且未寫入保護、損壞或密度錯誤。"
+    IDS_FFERR_BADLABEL          "檔案管理器無法為磁碟機命名。\n\n指定的磁碟卷標無效。請確認卷標沒有下列字元\n\n[空格] * ? / \\ | . , ; : + = [ ] ( ) & ^ < > "" "
+
+
+    IDS_FORMATCONFIRM           "格式化會清除磁片中的所有資料。確定格式化 %c 磁碟機內的磁片？"
+    IDS_FORMATCONFIRMTITLE      "確認格式化磁碟"
+
+    IDS_DISKCOPYCONFIRM         "此操作將清除目標盤上的所有資料。繼續？"
+    IDS_DISKCOPYCONFIRMTITLE    "確定複製磁碟"
+    IDS_ANDCLOSE                "關閉(&C)"        // goes on Selection dialog
+    IDS_CLOSE                   "關閉"         // braindead "&Change"
+    IDS_PATHNOTTHERE            "%s 目錄並不存在。\n\n是否建立該目錄？"
+    IDS_PROGRAMS                "程式 (*.exe;*.pif;*.com;*.bat)#*.exe;*.pif;*.com;*.bat#所有檔案 (*.*)#*.*#"
+
+    IDS_MENUANDITEM             "%s - %s"
+    IDS_DRIVELABEL              "磁碟機:"
+    IDS_STATUSMSGSINGLE         "%s, "
+
+    IDS_CONNECTHELP             "連線到網路磁碟機"
+    IDS_DISCONHELP              "斷開網路磁碟機"
+    IDS_CONNECTIONHELP          "網路連線"
+    IDS_SHAREASHELP             "共享目錄"
+    IDS_STOPSHAREHELP           "停止共享目錄"
+    IDS_VDETAILSHELP            "檢視檔案的所有詳細資訊"
+    IDS_VNAMEHELP               "僅檢視名稱"
+    IDS_BYNAMEHELP              "依名稱排序"
+    IDS_BYTYPEHELP              "依類型排序"
+    IDS_BYSIZEHELP              "依大小排序"
+    IDS_BYDATEHELP              "依日期排序"
+    IDS_NEWWINHELP              "新建視窗"
+    IDS_COPYHELP                "複製檔案"
+    IDS_MOVEHELP                "移動檔案"
+    IDS_DELHELP                 "刪除檔案"
+
+    IDS_DIRNAMELABEL            "目錄名(&D):"
+    IDS_DRIVENOTAVAILABLE       "無法使用網路磁碟機。"
+
+    IDS_SHAREDAS                "共享為 %s"
+    IDS_NOTSHARED               "未共享"
+
+    IDS_DRIVE_COMPRESSED        " - 已壓縮"
+
+    IDS_DRAG_COPYING            "將檔案複製到 %s"
+    IDS_DRAG_MOVING             "將檔案移動到 %s"
+    IDS_DRAG_LINKING            "將檔案連結到 %s"
+    IDS_DRAG_EXECUTING          "用 %s 執行檔案"
+
+    IDS_ORDERB                  "%s 位元組"
+    IDS_ORDERKB                 "%s KB"
+    IDS_ORDERMB                 "%s MB"
+    IDS_ORDERGB                 "%s GB"
+    IDS_ORDERTB                 "%s TB"
+
+    IDS_VN_COMMENTS             "備註"
+    IDS_VN_COMPANYNAME          "公司名"
+    IDS_VN_FILEDESCRIPTION      "檔案說明"
+    IDS_VN_INTERNALNAME         "內部名稱"
+    IDS_VN_LEGALTRADEMARKS      "合法商標"
+    IDS_VN_ORIGINALFILENAME     "原始檔名"
+    IDS_VN_PRIVATEBUILD         "內部版本說明"
+    IDS_VN_PRODUCTNAME          "產品名稱"
+    IDS_VN_PRODUCTVERSION       "產品版本"
+    IDS_VN_SPECIALBUILD         "特殊版本說明"
+
+    IDS_VN_LANGUAGE             "語言"
+    IDS_VN_LANGUAGES            "語言"
+
+    IDS_ASSOCIATE               "瀏覽"
+    IDS_RUN                     "執行"
+    IDS_WINHELPERR              "不能顯示“幫助“資訊。"
+    IDS_NOEXEASSOC              "有副檔名 %s 的檔案是程式，不能與另一個應用程式相關聯。"
+    IDS_ASSOCNOTEXE             "%s 不是一個程式，不能與一個副檔名相關聯。"
+    IDS_ASSOCNONE               "(無)"
+    IDS_NOFILES                 "未找到檔案。"
+    IDS_NOACCESSDIR             "您當前無權存取該目錄。"
+    IDS_NOACCESSFILE            "您當前無權存取該檔案。"
+
+    IDS_DRIVEBUSY_COPY          "%c: 磁碟機在使用中，無法存取。\n檔案管理器正在複製磁碟。"
+    IDS_DRIVEBUSY_FORMAT        "%c: 磁碟機在使用中，無法存取。\n檔案管理器正在格式化磁碟。"
+
+    IDS_COPYMOVENOTCOMPLETED    "操作未全部完成"
+    IDS_DIRREMAINS              "無法完成檔案和目錄上所有的操作。"
+
+    IDS_TOOMANYWINDOWS          "目錄視窗過多。\n\n請關閉一或數個視窗，然後重試。"
+    IDS_FMIFSLOADERR            "無法為該操作載入所需的一個程式庫。"
+
+    IDS_NOSUCHDIRTITLE          "無法讀取目錄"
+    IDS_NOSUCHDIR               "目錄不存在。"
+
+    IDS_BADNETNAMETITLE         "無法連線網路磁碟機"
+    IDS_BADNETNAME              "找不到該網路名稱。"
+
+    IDS_ALLFILES                "“全部確定“會作用到所有檔案，包括系統、隱藏和\n只讀檔案。"
+
+    IDS_ASSOC_OPEN              "開啟"
+    IDS_ASSOC_PRINT             "列印"
+
+    IDS_ADDEXTTITLE             "加入副檔名"
+    IDS_ADDEXTTEXT              "“%s“副檔名當前關聯到“%s“。是否替換原有關聯？"
+
+    IDS_EXTTITLE                "檔案關聯編輯器"
+
+    IDS_EXTADDERROR             "無法設定副檔名關聯。"
+    IDS_EXTDELERROR             "無法刪除副檔名。"
+    IDS_FILETYPEADDERROR        "無法新增檔案類型。"
+    IDS_FILETYPEDELERROR        "無法刪除檔案類型。"
+    IDS_FILETYPEREADERROR       "無法讀取檔案類型。"
+
+    IDS_FILETYPENULLDESCERROR   "檔案類型說明不能為空。請鍵入新的檔案類型。"
+    IDS_FILETYPEDUPDESCERROR    "無法根據檔案類型產生唯一的標識號。請鍵入新的檔案類型。"
+
+    IDS_FILETYPEDELCONFIRMTITLE "刪除檔案類型"
+    IDS_FILETYPEDELCONFIRMTEXT  "如此將刪除檔案類型及所有相關的副檔名。是否確定要刪除“%s“？"
+#ifdef ASSOC
+    IDS_FILETYPEDELCONFIRMUSERTEXT "You are deleting a Personal File Type.  It will revert to the Common File Type, and all of its extensions will remain intact.  Are you sure you want to revert '%s'?"
+    IDS_FILETYPEUSERIZETEXT     "You are customizing a Common File Type.  File Manager save your changes in a Personalized File Type.  Continue?"
+#endif
+    IDS_FILETYPECOMMANDNULLTEXT "檔案類型操作必需有至少一個命令與其匹配。請在命令欄位鍵入應用程式。"
+
+    IDS_NEWFILETYPETITLE        "新檔案類型"
+    IDS_COPYINGDISKTITLE        "正在複製磁碟"
+    IDS_SEARCHING               "正在搜尋..."
+
+JAPANBEGIN
+    IDS_WRNNOSHIFTJIS           "このフォントを使用すると漢字の表示が\nできなくなります。"
+JAPANEND
+
+    IDS_INITUPDATEFAIL          "無法初始化背景更新支援。檔案管理器將會結束。"
+    IDS_INITUPDATEFAILTITLE     "檔案管理器初始化"
+
+    IDS_COMPRESSDIR             "要同時壓縮 %s 中所有的檔案及子目錄?"
+    IDS_UNCOMPRESSDIR           "要同時解壓縮 %s 中所有的檔案及子目錄?"
+    IDS_COMPRESS_ATTRIB_ERR     "檔案管理器無法更改 %s 的壓縮屬性。"
+    IDS_NTLDRCOMPRESSERR        "%s 檔案將不被壓縮。如果壓縮這個檔案，系統可能無法啟動。"
+    IDS_MULTICOMPRESSERR        "檔案管理器當前正在壓縮或解壓縮檔案。/n待操作完成後，才能壓縮/解壓縮其它檔案。"
+
+    IDS_EDITFILTER              "程式 (*.exe)\0*.exe\0"
+
+END
+#undef SUGGEST
+
+/* Help strings for the popup menus.
+ */
+STRINGTABLE
+BEGIN
+    MH_POPUP+IDM_FILE,          "控制檔案的命令"
+    MH_POPUP+IDM_DISK,          "控制磁碟的命令"
+    MH_POPUP+IDM_TREE,          "控制目錄視窗的命令"
+    MH_POPUP+IDM_VIEW,          "決定資訊顯示方式的命令"
+    MH_POPUP+IDM_OPTIONS,       "設定選項的命令"
+    MH_POPUP+IDM_SECURITY,      "控制檔案和目錄安全的命令"
+    MH_POPUP+IDM_WINDOW,        "安排視窗的命令"
+    MH_POPUP+IDM_HELP,          "顯示“檔案管理器幫助”的命令"
+END
+
+
+// Help strings for the "standard" toolbar items.
+
+STRINGTABLE
+BEGIN
+    MH_MYITEMS+IDM_OPEN,        "開啟所選專案"
+    MH_MYITEMS+IDM_EDIT,        "使用記事本編輯所選專案"
+    MH_MYITEMS+IDM_MOVE,        "移動所選的專案"
+    MH_MYITEMS+IDM_COPY,        "複製檔案及目錄"
+    MH_MYITEMS+IDM_COPYTOCLIPBOARD, "複製檔案到剪貼簿"
+    MH_MYITEMS+IDM_CUTTOCLIPBOARD, "剪下一個或多個檔案到剪貼簿"
+    MH_MYITEMS+IDM_PASTE,       "貼上剪貼簿中的檔案到當前目錄"
+    MH_MYITEMS+IDM_COMPRESS,    "壓縮檔案或目錄"
+    MH_MYITEMS+IDM_UNCOMPRESS,  "解壓縮檔案或目錄"
+    MH_MYITEMS+IDM_DELETE,      "刪除檔案及目錄"
+    MH_MYITEMS+IDM_RENAME,      "重新命名檔案或目錄"
+    MH_MYITEMS+IDM_ATTRIBS,     "設定檔案屬性及顯示屬性"
+    MH_MYITEMS+IDM_RUN, "啟動或開啟應用程式或文件"
+    MH_MYITEMS+IDM_PRINT,       "列印文件"
+    MH_MYITEMS+IDM_ASSOCIATE,   "將檔案與應用程式產生關聯"
+    MH_MYITEMS+IDM_MAKEDIR,     "建立目錄"
+    MH_MYITEMS+IDM_SEARCH,      "搜尋檔案及目錄"
+    MH_MYITEMS+IDM_SELECT,      "選擇檔案及目錄"
+    MH_MYITEMS+IDM_EXIT,        "結束檔案管理器"
+
+    MH_MYITEMS+IDM_DISKCOPY,    "複製磁片的內容"
+    MH_MYITEMS+IDM_LABEL,       "指定或改變磁碟的卷標"
+    MH_MYITEMS+IDM_FORMAT,      "格式化磁碟"
+//    MH_MYITEMS+IDM_SYSDISK,     "Copies MS-DOS files to a floppy disk"
+    MH_MYITEMS+IDM_CONNECT,     "連線到網路磁碟機"
+    MH_MYITEMS+IDM_DISCONNECT,  "斷開網路磁碟機"
+//    MH_MYITEMS+IDM_CONNECTIONS,       "Network Connections..."
+//    MH_MYITEMS+IDM_SHARES,    "View Shared Directories..."
+    MH_MYITEMS+IDM_SHAREAS,     "共享一個目錄"
+    MH_MYITEMS+IDM_STOPSHARE,   "停止共享一個目錄"
+
+    MH_MYITEMS+IDM_DRIVESMORE,  "選擇一個不同的磁碟機"
+
+    MH_MYITEMS+IDM_EXPONE,      "顯示目錄的另一級"
+    MH_MYITEMS+IDM_EXPSUB,      "顯示目錄的所有子目錄"
+    MH_MYITEMS+IDM_EXPALL,      "顯示所有目錄的全部子目錄"
+    MH_MYITEMS+IDM_COLLAPSE,    "摺疊所選目錄的全部目錄"
+    MH_MYITEMS+IDM_ADDPLUSES,   "指出有子目錄的目錄"
+
+    MH_MYITEMS+IDM_BOTH,        "顯示目錄樹及當前目錄的內容"
+    MH_MYITEMS+IDM_TREEONLY,    "顯示目錄樹"
+    MH_MYITEMS+IDM_DIRONLY,     "顯示當前目錄的內容"
+    MH_MYITEMS+IDM_SPLIT,       "拆分一個目錄視窗或移動拆分條"
+    MH_MYITEMS+IDM_VNAME,       "只顯示檔名"
+    MH_MYITEMS+IDM_VDETAILS,    "顯示全部檔案細節"
+    MH_MYITEMS+IDM_VOTHER,      "顯示部分檔案細節"
+    MH_MYITEMS+IDM_BYNAME,      "按名稱排列檔案"
+    MH_MYITEMS+IDM_BYTYPE,      "按類型排列檔案"
+    MH_MYITEMS+IDM_BYSIZE,      "按大小排列檔案"
+    MH_MYITEMS+IDM_BYDATE,      "按日期排列檔案"
+    MH_MYITEMS+IDM_BYFDATE,     "按先前日期排列檔案"
+    MH_MYITEMS+IDM_VINCLUDE,    "顯示指定類型的檔案"
+
+    MH_MYITEMS+IDM_CONFIRM,     "控制確認資訊"
+    MH_MYITEMS+IDM_FONT,        "更改檔案管理器的字型"
+
+    MH_MYITEMS+IDM_TOOLBARCUST, "自定義工具欄"
+    MH_MYITEMS+IDM_TOOLBAR,     "顯示或隱藏工具欄"
+    MH_MYITEMS+IDM_DRIVEBAR,    "顯示或隱藏磁碟機欄"
+    MH_MYITEMS+IDM_STATUSBAR,   "顯示或隱藏狀態列"
+    MH_MYITEMS+IDM_NEWWINONCONNECT,     "連線時開啟新建的視窗"
+
+    MH_MYITEMS+IDM_MINONRUN,    "啟動時將檔案管理器縮成一個圖示"
+    MH_MYITEMS + IDM_INDEXONLAUNCH, "在檔案管理器啟動時為“轉到目錄“建立索引"
+    MH_MYITEMS+IDM_SAVESETTINGS,        "結束檔案管理器時儲存設定"
+
+    MH_MYITEMS+IDM_NEWWINDOW,   "開啟新建視窗"
+    MH_MYITEMS+IDM_CASCADE,     "層疊顯示視窗"
+    MH_MYITEMS+IDM_TILEHORIZONTALLY,    "水平平鋪視窗"
+    MH_MYITEMS+IDM_TILE,        "垂直平鋪視窗"
+    MH_MYITEMS+IDM_ARRANGE,     "排列圖示"
+    MH_MYITEMS+IDM_REFRESH,     "更新視窗的內容"
+
+    MH_MYITEMS+IDM_PERMISSIONS  "檢視或設定指定專案的授權資訊"
+    MH_MYITEMS+IDM_AUDITING     "檢視或設定指定專案的稽核資訊"
+    MH_MYITEMS+IDM_OWNER        "檢視或取得指定專案的所有權"
+
+    MH_MYITEMS+IDM_HELPINDEX,   "顯示檔案管理器的“幫助”內容"
+    MH_MYITEMS+IDM_HELPKEYS,    "在“檔案管理器幫助“裡搜尋一個主題"
+    MH_MYITEMS+IDM_HELPHELP,    "顯示關於使用“幫助“的資訊"
+    MH_MYITEMS+IDM_ABOUT,       "顯示關於檔案管理器的資訊"
+END
+
+
+// Strings for menu items that may be added at init time.
+
+STRINGTABLE
+BEGIN
+    IDS_CONNECT,                "對映網路磁碟機(&N)..."
+    IDS_DISCONNECT,             "斷開網路磁碟機(&D)..."
+    IDS_CONNECTIONS,            "網路連線(&N)..."
+    IDS_SHAREDDIR               "共享目錄(&H)..."
+    IDS_SHAREAS,                "共享為(&A)..."
+    IDS_STOPSHARE,              "停止共享(&T)..."
+    IDS_SHARES,                 "檢視共享目錄(&H)..."
+    IDS_NEWWINONCONNECT,        "在連線時開啟新視窗(&O)"
+END
+
+#include "winfile_zh-TW.dlg"

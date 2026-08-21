@@ -73,16 +73,25 @@
     <None Include="lang\res_zh-CN.rc">
       <Filter>lang</Filter>
     </None>
+    <None Include="lang\res_zh-TW.rc">
+      <Filter>lang</Filter>
+    </None>
     <None Include="lang\suggest_en-US.db">
       <Filter>lang</Filter>
     </None>
     <None Include="lang\suggest_zh-CN.db">
       <Filter>lang</Filter>
     </None>
+    <None Include="lang\suggest_zh-TW.db">
+      <Filter>lang</Filter>
+    </None>
     <None Include="lang\winfile_en-US.dlg">
       <Filter>lang</Filter>
     </None>
     <None Include="lang\winfile_zh-CN.dlg">
+      <Filter>lang</Filter>
+    </None>
+    <None Include="lang\winfile_zh-TW.dlg">
       <Filter>lang</Filter>
     </None>
     <None Include="lang\suggest_ja-JP.db">

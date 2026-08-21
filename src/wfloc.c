@@ -22,6 +22,7 @@ typedef struct _FM_LANG {
 
 FM_LANG fmLCIDs[] = {
     {TEXT("zh-CN"), MAKELANGID(LANG_CHINESE, SUBLANG_CHINESE_SIMPLIFIED)}, // Chinese, Simplified
+    {TEXT("zh-TW"), MAKELANGID(LANG_CHINESE, SUBLANG_CHINESE_TRADITIONAL)}, // Chinese, Traditional
     {TEXT("en-US"), MAKELANGID(LANG_ENGLISH, SUBLANG_ENGLISH_US)},         // English, United States
     {TEXT("he-IL"), MAKELANGID(LANG_HEBREW, SUBLANG_HEBREW_ISRAEL)},       // Hebrew, Israel
     {TEXT("ja-JP"), MAKELANGID(LANG_JAPANESE, SUBLANG_JAPANESE_JAPAN)},    // Japanese, Japan
